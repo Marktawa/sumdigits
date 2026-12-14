@@ -1,5 +1,7 @@
 # Sum the digits of an integer
 
+<!-- Repo name: sumdigits -->
+
 <!--
 ## Sections
 - Introduction
@@ -105,7 +107,6 @@ Every digit except the last sits in a tens, hundreds, or higher place, so it con
 ```
 
 The remainder `r` is exactly the last digit.
-
 
 Thus:
 
@@ -385,14 +386,69 @@ func main() {
   fmt.Println(sumdigits(273))
 }
 ```
-- It returns 12
+
+Run the program:
+```sh
+go run main.go
+```
+
+You should see the number `13` as output in your terminal.
 
 ### Algorithm 
 
+The formula for finding the sum of the digits of a three-digit number is:
+
+```
+sum = num%10 + num/10%10 + num/100
+```
+
+The formula for finding the sum of the digits of a two-digit number is:
+
+```
+sum = num%10 + num/10
+```
+
+The only thing similar is that finding the last digit `num%10` is the same for both types of numbers.
+
+Another interesting discovery is that the formula for three-digit numbers works to find the sum of digits for two-digit numbers and one-digit numbers as well.
+
+Here is an example to illustrate the discovery:
+```
+Here we are using the three-digit formula to find the sum of digits for a two-digit number, `75`:
+
+75 --> 75%10 + 75/10%10 + 75/100
+ 75 --> 5 + 7 + 0 = 12   
+```
+
+```
+Here we are using the three-digit formula to find the sum of digits for a one-digit number, `8`:
+
+8 --> 8%10 + 8/10%10 + 8/100
+8 --> 8 + 0 + 0 = 8  
+```
+
+Therefore the formula to find the sum for three-digit numbers works to find the sum for one-digit numbers and two-digit numbers as well.
+
+Probably if we keep increasing the digits of a number and test to find the formula that gives the sum of the digits, we may discover that the formula for numbers with higher digits can work for numbers with less digits as well. This means we may end up just having to use one formula to sum the digits of an integer instead of multiple formulae for each number of digits. Thus we may just need to find the formula for finding the sum of digits of a 10-digit number (highest value of an integer) and this will formula will work for all other integers.
+
+To proceed with caution, we will first test what finding the sum of a four-digit number produces in the next section. If the formula for the sum of a four-digit number works for three-digit, two-digit, and one-digit numbers as well then we can test out the ten-digit integer sum of digits formula.
 
 ## Four Digit numbers
 
 <!-- Show illustration of first digit, second digit, third digit and last digit to make things clear -->
+
+Let's start by showing a four-digit number.
+
+For four-digit numbers, the last digit of a number is the rightmost digit of the number. The first digit is the leftmost digit of the number. The second digit is the digit next to the first digit. The third digit is the digit next to the last digit. As seen here:
+
+```plaintext
+       3      8     4     5
+       ↑      ↑     ↑     ↑
+    first   second  third last 
+    digit   digit   digit digit
+```
+
+The formula for finding the sum of a four-digit integer involves extracting the digits first then finding the sum. The extra step is extracting the third digit.
 
 - Algorithm
   - Extract last digit
@@ -401,25 +457,44 @@ func main() {
   - Extract first digit
   - Sum the digits
 
-- Extract digits
-- Extract last digit  
+### Extract last digit 
+
+For extracting the last digit, we will use the same method we used for extracting the last digit in 2-digit numbers:
+ 
 ```
 num % 10 --> last digit
 ```
+
+For example:
 
 ```
 1469 % 10 = 9
 ```
 
-- Extract third digit
+### Extract third digit
+
+For extracting the third digit of a four-digit number, we first have to remove the last digit.
+
+If we divide a four-digit number by 10 the result is a three-digit number. The last digit disappears and the third digit becomes the last digit of the new three-digit number.
+
+<!-- Put an illustration showing this. Maybe 3854/10. `4` gets poped off. Then show the result `385`
+
+Style: Font Arial, Color: Black
+-->
+
 ```
 num/10 --> result is a three digit number with the last digit being the third digit of `num`
 num/10%10 --> third digit
 ```
 
+For example:
 ```
 1469/10 = 146
 146 % 10 = 6
+
+or
+
+1469/10%10 = 6
 ```
 
 - Extract second digit
