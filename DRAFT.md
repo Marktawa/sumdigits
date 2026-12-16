@@ -45,7 +45,6 @@ Knowledge of mathematical and logical concepts also helps, as the article mostly
 
 You can test the code locally if you have Go installed. If not, you can [download and install Go]([https://go.dev](https://go.dev)). Another option is to use an online tool like [the Go Playground]([https://go.dev/play](https://go.dev/play)).
 
-
 ## Theory
 
 Algorithm 
@@ -54,6 +53,8 @@ Algorithm
 - Return sum
 
 For the first steps we will take, let's think about the formula or algorithm we will use. What process does one go through to add digits of a number mentally? Probably it involves separating each digit individually then adding them one by one until you get the sum.
+
+<!-- Add an explanation on what an integer is. Include examples of integers and examples of non-integers. -->
 
 For us to solve the problem gently, we will break it into small bits. We will just start with two digit numbers then progress from there. We can omit single digit numbers as the sum and the number are the same.
 
@@ -497,44 +498,78 @@ or
 1469/10%10 = 6
 ```
 
-- Extract second digit
+### Extract second digit
+
+To extract the second digit of a four-digit number, we first remove the last two digits of the number.
+
+We do this by dividing the four-digit number by 100. The result is a two-digit number.
+
+<!-- Put an illustration showing this. Maybe 3854/100. `54` gets popped off. Then show the result `38`
+
+Style - Font: Arial, Color: Black
+-->
+
 ```
 num/100 --> result is a two digit number with the last digit being the second digit of `num`
-num/100%10 --> second digit
 ```
 
+To extract the second digit, find the modulo 10 of the result. The complete formula for finding the second digit of a four-digit number then becomes:
+
+```
+num/100%10
+```
+
+For example:
 ```
 1469/100 = 14
 14 % 10 = 4
 ```  
 
-- Extract first digit 
+### Extract first digit 
+
+To extract the first digit of a four-digit number, we will divide the number by 1000.
+
+Like so:
 ```
 num / 1000 --> first digit
 ```
 
+For example:
 ```
 1469/1000 = 1
 ```
 
-- Sum digit
+### Sum digits
+
+We have found a way to extract the last, third, second, and first digit of a four-digit integer. Now, we can add them to get the sum programmatically.
+
+The formula for the sum of the digits of a four-digit integer, `num` can be expressed as follows:
 ```
-num%10 + num/10%10 + num/100%10 + num/1000
+sum = num%10 + num/10%10 + num/100%10 + num/1000
 ```
 
+For example:
 ```
 1469 --> 1469%10 + 1469/10%10 + 1469/100%10 + 1469/1000
 1469 --> 9 + 6 + 4 + 1 = 20
 ```
 
-- Code 
+### Code 
+
+Let's test out what we have discovered in a program that returns the sum of a four-digit number.
+
+Create a file named `sum4digits.go` to store your code:
+```sh
+touch sum4digits.go
+```
+
 ```go
 // Sum four digit numbers, sum4digits.go
 package main
 
 import "fmt"
 
-func   i osumdigits(num int)int {
+func sumdigits(num int) int {
   return num%10 + num/10%10 + num/100%10 + num/1000
 }
 
@@ -542,7 +577,56 @@ func main() {
   fmt.Println(sumdigits(1469))
 }
 ```
-- It returns 20
+
+Run the program:
+```sh
+go run sum4digits.go
+```
+
+You should see the number `20` as output in your terminal.
+
+### Algorithm
+
+The formula for finding the sum of the digits of a four-digit number is:
+```
+sum = num%10 + num/10%10 + num/100%10 + num/1000
+```
+
+The formula for finding the sum of the digits of a three-digit number is:
+```
+sum = num%10 + num/10%10 + num/100
+```
+
+The formula for finding the sum of the digits of a two-digit number is:
+```
+sum = num%10 + num/10
+```
+
+The only thing similar for all is that finding the last digit `num%10` is the same for both types of numbers.
+
+Finding the second from last digit, ` num/10%10` for the three-digit integer and four-digit integer is the same as well.
+
+As predicted the formula for four-digit numbers works to find the sum of digits for three-digit numbers, two-digit numbers and one-digit numbers as well.
+
+Here is an example to illustrate this:
+```
+Here we are using the four-digit formula to find the sum of digits for a three-digit number, `375`:
+
+sum --> num%10 + num/10%10 + num/100%10 + num/1000
+375 --> 375%10 + 375/10%10 + 375/100%10 + 375/1000
+375 --> 5 + 7 + 3 + 0 = 15 
+```
+
+```
+Here we are using the four-digit formula to find the sum of digits for a two-digit number, `36`:
+
+36 --> 36%10 + 36/10%10 + 36/100%10 + 36/1000
+36 --> 6 + 3 + 0 + 0 = 9
+```
+
+You can confirm this by updating `sum4digits.go` with the following code to test output
+
+Therefore the formula to find the sum for four-digit numbers works to find the sum for one-digit numbers, two-digit numbers, and three-digit numbers as well.
 
 ## Five Digit Numbers to Ten Digit Numbers
 
